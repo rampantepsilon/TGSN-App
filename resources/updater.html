@@ -101,7 +101,10 @@
                 <table width="100%">
                     <tr>
                         <td class="panel" style="width: 256px; vertical-align:top;" align="center" id="rotatorList">
-                            <h3 align="center"><u>Current Rotator Messages</u></h3>
+                            <h3 align="center"><u>Current Rotator Messages<br>(Permanent)</u></h3>
+                        </td>
+                        <td class="panel" style="width: 256px; vertical-align:top;" align="center" id="tempRotatorList">
+                            <h3 align="center"><u>Current Rotator Messages<br>(Temporary)</u></h3>
                         </td>
                         <td class="panel" style="vertical-align:top;" align="center" id="changeLogHistory">
                             <h2 align='center'><u>Changelog</u></h2>
@@ -119,19 +122,93 @@
                     <tr>
                         <td class="panel" align="center" id="rotatorBuilder"
                             style="display: none; vertical-align: top;">
-                            <h3 align="center"><u>Rotator Editor</u></h3>
+                            <h3 align="center"><u>Rotator Editor<br>(Permanent)</u></h3>
                             Title:<br>
-                            <input type="text" size="50" id="rotatorTitle"><br>
+                            <input type="text" size="30" id="rotatorTitle"><br>
                             Message:<br>
-                            <input type="text" size="50" id="rotatorMsg"><br><br>
+                            <input type="text" size="30" id="rotatorMsg"><br><br>
                             <button
-                                style="border: outset; width: 300px; display:inline-block; background-color:orange;font-family: Sancreek; color: black; font-size: 18px;"
+                                style="border: outset; width: 250px; display:inline-block; background-color:orange;font-family: Sancreek; color: black; font-size: 18px;"
                                 align='center' onclick='addRotator()' class='button'>Add Rotator
-                            </button>
+                            </button><br>
                             <button
-                                style="border: outset; width: 300px; display:inline-block; background-color:orange;font-family: Sancreek; color: black; font-size: 18px;"
+                                style="border: outset; width: 250px; display:inline-block; background-color:orange;font-family: Sancreek; color: black; font-size: 18px;"
                                 align='center' onclick='remRotator()' class='button'>Remove Rotator by Title
-                            </button>
+                            </button><br>&nbsp;
+                        </td>
+                        <td class="panel" align="center" id="tempRotatorBuilder"
+                            style="display: none; vertical-align: top;">
+                            <h3 align="center"><u>Rotator Editor<br>(Temporary)</u></h3>
+                            Title:<br>
+                            <input type="text" size="30" id="tempRotatorTitle"><br>
+                            Message:<br>
+                            <input type="text" size="30" id="tempRotatorMsg"><br>
+                            <table>
+                                <tr>
+                                    <td align="right">
+                                        From:
+                                    </td>
+                                    <td>
+                                        <select id="fromMonth">
+                                            <option value='1'>1</option>
+                                            <option value='2'>2</option>
+                                            <option value='3'>3</option>
+                                            <option value='4'>4</option>
+                                            <option value='5'>5</option>
+                                            <option value='6'>6</option>
+                                            <option value='7'>7</option>
+                                            <option value='8'>8</option>
+                                            <option value='9'>9</option>
+                                            <option value='10'>10</option>
+                                            <option value='11'>11</option>
+                                            <option value='12'>12</option>
+                                        </select>
+                                    </td>
+                                    <td align="right">
+                                        To:
+                                    </td>
+                                    <td>
+                                        <select id="toMonth">
+                                            <option value='1'>1</option>
+                                            <option value='2'>2</option>
+                                            <option value='3'>3</option>
+                                            <option value='4'>4</option>
+                                            <option value='5'>5</option>
+                                            <option value='6'>6</option>
+                                            <option value='7'>7</option>
+                                            <option value='8'>8</option>
+                                            <option value='9'>9</option>
+                                            <option value='10'>10</option>
+                                            <option value='11'>11</option>
+                                            <option value='12'>12</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td align="right" colspan="2">
+                                        Year:
+                                    </td>
+                                    <td>
+                                        <select id="year">
+                                            <option value='2026'>26</option>
+                                            <option value='2027'>27</option>
+                                            <option value='2028'>28</option>
+                                            <option value='2029'>29</option>
+                                            <option value='2030'>30</option>
+                                            <option value='2031'>31</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                            </table>
+                            <button
+                                style="border: outset; width: 250px; display:inline-block; background-color:orange;font-family: Sancreek; color: black; font-size: 18px;"
+                                align='center' onclick='addTempRotator()' class='button'>Add Temporary Rotator
+                            </button><br>
+                            <button
+                                style="border: outset; width: 250px; display:inline-block; background-color:orange;font-family: Sancreek; color: black; font-size: 18px;"
+                                align='center' onclick='remTempRotator()' class='button'>Remove Temporary Rotator by
+                                Title
+                            </button><br>&nbsp;
                         </td>
                         <td id="changeLogBuilder" class="panel" align="center"
                             style="display: none; vertical-align: top;">

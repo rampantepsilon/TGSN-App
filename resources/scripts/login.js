@@ -67,9 +67,15 @@ function getDiscordUser(token) {
                 if (document.getElementById('rotatorBuilder')) {
                     document.getElementById('rotatorBuilder').style.display = 'table-cell'
                 }
+                if (document.getElementById('tempRotatorBuilder')) {
+                    document.getElementById('tempRotatorBuilder').style.display = 'table-cell'
+                }
             } else if (user.global_name == 'peacemaker2448') {
                 if (document.getElementById('rotatorBuilder')) {
                     document.getElementById('rotatorBuilder').style.display = 'table-cell'
+                }
+                if (document.getElementById('tempRotatorBuilder')) {
+                    document.getElementById('tempRotatorBuilder').style.display = 'table-cell'
                 }
             }
 
