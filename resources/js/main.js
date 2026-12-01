@@ -20,6 +20,12 @@ const menu = [
 ];
 
 async function setupMenu() {
+    if (Neutralino.storage.getData('skipMinimizeConfirmation') === "true") {
+        const item = menu[0].menuItems.find(i => i.id === 'minToTray');
+        item.isChecked = true;
+        menu[1] = { id: 'minToTrayText', text: 'Minimize To Tray Active' };
+    }
+
     await Neutralino.window.setMainMenu(menu);
 }
 
