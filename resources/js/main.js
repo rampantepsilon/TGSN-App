@@ -1,13 +1,63 @@
 // Initialize the Neutralino application
 Neutralino.init();
 
+//Initialize Menu
+const menu = [
+    {
+        id: 'file',
+        text: 'File',
+        menuItems: [
+            { id: 'minToTray', text: 'Minimize To Tray', isChecked: false },
+            { text: '-' }, // Separator
+            {
+                id: 'quit', text: 'Quit', onClick: async () => {
+                    await Neutralino.storage.clear();
+                    await Neutralino.app.exit();
+                }
+            }
+        ]
+    }
+];
+
+async function setupMenu() {
+    await Neutralino.window.setMainMenu(menu);
+}
+
+Neutralino.events.on('ready', setupMenu);
+
+Neutralino.events.on('mainMenuItemClicked', async (event) => {
+    switch (event.detail.id) {
+        case 'minToTray':
+            const item = menu[0].menuItems.find(i => i.id === 'minToTray');
+
+            item.isChecked = !item.isChecked;
+
+            if (item.isChecked == true) {
+                menu[1] = { id: 'minToTrayText', text: 'Minimize To Tray Active' };
+                await Neutralino.storage.setData("skipMinimizeConfirmation", "true");
+                menu
+            } else {
+                menu.splice(1, 1);
+                await Neutralino.storage.clear();
+            }
+
+            await Neutralino.window.setMainMenu(menu);
+
+            break;
+        case 'quit':
+            await Neutralino.storage.clear();
+            await Neutralino.app.exit();
+            break;
+    }
+})
+
 async function initTray() {
     // Set up the tray menu options
     let tray = {
         icon: '/resources/images/tgsn.jpg', // Ensure this image path is correct
         menuItems: [
             { id: "toggle", text: "Open App" },
-            { id: "minToTray", text: "Minimize to Tray" },
+            //{ id: "minToTray", text: "Minimize to Tray" },
             { id: "sep", text: "-" },
             { id: "quit", text: "Quit App" }
         ]
@@ -28,20 +78,6 @@ Neutralino.events.on('trayMenuItemClicked', async (event) => {
             // Optional: Position the window near the cursor or tray coordinates before showing
             await Neutralino.window.show();
             await Neutralino.window.focus();
-        }
-    } else if (menuItemId === 'minToTray') {
-        const choice = await Neutralino.os.showMessageBox(
-            "Minimize To Tray",
-            "Do you want to minimize the app instead of closing?",
-            "YES_NO",
-            "QUESTION"
-        );
-
-        if (choice === "YES") {
-            await Neutralino.storage.setData("skipMinimizeConfirmation", "true");
-        }
-        if (choice === 'NO') {
-            await Neutralino.storage.clear();
         }
     }
     else if (menuItemId === 'quit') {
