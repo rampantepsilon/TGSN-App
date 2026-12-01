@@ -42,7 +42,7 @@ rotatorFB.onSnapshot(doc => {
     }
 
     for (i in data['special']['titles']) {
-        tempRotatorList.innerHTML += "<span style='font-size:14px;'>" + data['special']['titles'][i] + "</span><br><span style='font-size:12px;'>" + data['special']['bodies'][i] + "</span><br><span style='font-size:14px;'>From: " + data['special']['monthStart'][i] + "/" + data['special']['year'] + " To: " + data['special']['monthEnd'][i] + "/" + data['special']['year'] + "<br><br>"
+        tempRotatorList.innerHTML += "<span style='font-size:14px;'>" + data['special']['titles'][i] + "</span><br><span style='font-size:12px;'>" + data['special']['bodies'][i] + "</span><br><span style='font-size:14px;'>From: " + data['special']['monthStart'][i] + "/" + data['special']['year'][i] + " To: " + data['special']['monthEnd'][i] + "/" + data['special']['year'][i] + "<br><br>"
     }
 })
 
@@ -90,15 +90,34 @@ function addTempRotator() {
     let toMonth = document.getElementById('toMonth').value;
     let year = document.getElementById('year').value;
 
-    rotatorFB.set({
-        special: {
-            titles: firebase.firestore.FieldValue.arrayUnion(title),
-            bodies: firebase.firestore.FieldValue.arrayUnion(message),
-            monthStart: firebase.firestore.FieldValue.arrayUnion(fromMonth),
-            monthEnd: firebase.firestore.FieldValue.arrayUnion(toMonth),
-            year: firebase.firestore.FieldValue.arrayUnion(year)
+    let fbTitle = [], fbMessage = [], fbMonthStart = [], fbMonthEnd = [], fbYear = [];
+
+    rotatorFB.get().then((doc => {
+        const data = doc.data()['special'];
+
+        for (i in data['titles']) {
+            fbTitle.push(data['titles'][i]);
+            fbMessage.push(data['bodies'][i]);
+            fbMonthStart.push(data['monthStart'][i]);
+            fbMonthEnd.push(data['monthEnd'][i]);
+            fbYear.push(data['year'][i])
         }
-    }, { merge: true })
+        fbTitle.push(title);
+        fbMessage.push(message);
+        fbMonthStart.push(fromMonth);
+        fbMonthEnd.push(toMonth);
+        fbYear.push(year);
+
+        rotatorFB.set({
+            special: {
+                titles: fbTitle,
+                bodies: fbMessage,
+                monthStart: fbMonthStart,
+                monthEnd: fbMonthEnd,
+                year: fbYear
+            }
+        }, { merge: true })
+    }))
 }
 
 function remRotator() {
