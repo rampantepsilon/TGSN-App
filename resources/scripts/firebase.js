@@ -275,10 +275,10 @@ function checkForUpdates() {
                     }
                 }
             }
+        }
 
-            if (changeList.innerHTML.length > 0) {
-                changeList.innerHTML = changeList.innerHTML.slice(0, -3);
-            }
+        if (changeList.innerHTML.length > 0) {
+            changeList.innerHTML = changeList.innerHTML.slice(0, -3);
         }
     }))
 }
