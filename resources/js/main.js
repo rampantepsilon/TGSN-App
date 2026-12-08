@@ -5,7 +5,7 @@ Neutralino.init();
 const menu = [
     {
         id: 'file',
-        text: 'File',
+        text: 'App',
         menuItems: [
             { id: 'minToTray', text: 'Minimize To Tray', isChecked: false },
             { text: '-' }, // Separator
@@ -16,14 +16,103 @@ const menu = [
                 }
             }
         ]
+    },
+    {
+        id: 'findUsOn',
+        text: 'Find Us On...',
+        menuItems: [
+            {
+                id: 'website',
+                text: 'Website',
+            },
+            {
+                id: 'discord',
+                text: 'Discord',
+            },
+            {
+                text: '-'
+            },
+            {
+                id: 'youtube',
+                text: 'YouTube',
+            },
+            {
+                id: 'twitch',
+                text: 'Twitch',
+            },
+            {
+                text: '-'
+            },
+            {
+                id: 'twitter',
+                text: 'Twitter',
+            },
+            {
+                id: 'mastodon',
+                text: 'Mastodon',
+            },
+            {
+                id: 'bluesky',
+                text: 'Bluesky',
+            }
+        ]
+    },
+    {
+        id: 'view',
+        text: 'About',
+        menuItems: [
+            {
+                id: 'changelog',
+                text: 'Changelog',
+            },
+            {
+                text: '-',
+            },
+            {
+                text: 'TGSN App',
+                isDisabled: true,
+            },
+            {
+                text: 'v' + NL_APPVERSION,
+                isDisabled: true,
+            },
+            {
+                text: `Release Channel: ` + NL_buildType,
+                isDisabled: true,
+            },
+            {
+                text: `Neutralinojs ` + NL_VERSION,
+                isDisabled: true,
+            }
+        ]
     }
 ];
 
+let adminMenu = {
+    id: 'admin',
+    text: 'Network Admin Tools',
+    menuItems: [
+        {
+            id: 'twitchDash',
+            text: 'Twitch Dashboard',
+        },
+        {
+            id: 'youtubeDash',
+            text: 'YouTube Studio',
+        },
+        {
+            id: 'scheduleBuilder',
+            text: 'Schedule Builder',
+        },
+    ]
+}
+
 async function setupMenu() {
-    if (Neutralino.storage.getData('skipMinimizeConfirmation') === "true") {
+    const value = await Neutralino.storage.getData('skipMinimizeConfirmation').catch(() => null);
+    if (value === "true") {
         const item = menu[0].menuItems.find(i => i.id === 'minToTray');
         item.isChecked = true;
-        menu[1] = { id: 'minToTrayText', text: 'Minimize To Tray Active' };
+        menu[menu.length] = { id: 'minToTrayText', text: 'Minimize To Tray Active' };
     }
 
     await Neutralino.window.setMainMenu(menu);
@@ -33,31 +122,61 @@ Neutralino.events.on('ready', setupMenu);
 
 Neutralino.events.on('mainMenuItemClicked', async (event) => {
     switch (event.detail.id) {
+        case 'changelog':
+            window.open('updater.html', '_self');
+            break;
         case 'minToTray':
             const item = menu[0].menuItems.find(i => i.id === 'minToTray');
-
             item.isChecked = !item.isChecked;
-
             if (item.isChecked == true) {
-                menu[1] = { id: 'minToTrayText', text: 'Minimize To Tray Active' };
+                menu[menu.length] = { id: 'minToTrayText', text: 'Minimize To Tray Active' };
                 await Neutralino.storage.setData("skipMinimizeConfirmation", "true");
                 menu
             } else {
-                menu.splice(1, 1);
+                menu.splice(menu.indexOf({ id: 'minToTrayText' }), 1);
                 await Neutralino.storage.clear();
             }
-
             await Neutralino.window.setMainMenu(menu);
-
             break;
         case 'quit':
             await Neutralino.storage.clear();
             await Neutralino.app.exit();
             break;
+        case 'youtube':
+            window.open('https://www.youtube.com/@tgsnetwork');
+            break;
+        case 'twitch':
+            window.open('https://www.twitch.tv/thegamingsaloonnetwork');
+            break;
+        case 'website':
+            window.open('https://tgsnetwork.org');
+            break;
+        case 'discord':
+            window.open('https://discord.gg/0n4kMmEMe1B1ZHuw');
+            break;
+        case 'twitter':
+            window.open('https://twitter.com/tgsaloon');
+            break;
+        case 'mastodon':
+            window.open('https://mastodon.social/@tgsnetwork');
+            break;
+        case 'bluesky':
+            window.open('https://bsky.app/profile/tgsaloon.bsky.social');
+            break;
+        case 'twitchDash':
+            window.open('https://dashboard.twitch.tv/u/thegamingsaloonnetwork/stream-manager');
+            break;
+        case 'youtubeDash':
+            window.open('https://studio.youtube.com/channel/UCjsRZM3DrnlTrUP8z6XH5jg');
+            break;
+        case 'scheduleBuilder':
+            window.open('/schedule/builder.html', '_self');
+            break;
     }
 })
 
 async function initTray() {
+    //await Neutralino.os.showNotification('test', 'test', 'INFO')
     // Set up the tray menu options
     let tray = {
         icon: '/resources/images/tgsn.jpg', // Ensure this image path is correct
