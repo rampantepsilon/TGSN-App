@@ -13,7 +13,7 @@ function showStream() {
         yeeStream.onSnapshot(doc => {
             const data = doc.data();
 
-            if (data[date] != undefined) {
+            if (data[date] != "") {
                 showPanel.innerHTML = 'Year-End Extravaganza<br>' + data[date];
             } else {
                 showPanel.innerHTML = "None";
