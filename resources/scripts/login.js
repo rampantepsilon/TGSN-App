@@ -70,6 +70,7 @@ function getDiscordUser(token) {
                 if (document.getElementById('tempRotatorBuilder')) {
                     document.getElementById('tempRotatorBuilder').style.display = 'table-cell'
                 }
+                menu[3] = adminMenu
             } else if (user.global_name == 'peacemaker2448') {
                 if (document.getElementById('rotatorBuilder')) {
                     document.getElementById('rotatorBuilder').style.display = 'table-cell'
@@ -77,6 +78,7 @@ function getDiscordUser(token) {
                 if (document.getElementById('tempRotatorBuilder')) {
                     document.getElementById('tempRotatorBuilder').style.display = 'table-cell'
                 }
+                menu[3] = adminMenu
             }
 
             //Set token to local storage if not stored
@@ -87,6 +89,8 @@ function getDiscordUser(token) {
                 };
                 localStorage.setItem('access_token', JSON.stringify(item));
             }
+
+            await setupMenu();
         })
         .catch(err => {
             console.error('CORS or Auth Error:', err);
@@ -100,12 +104,6 @@ function logout() {
 }
 
 async function userRole(name) {
-    /*if (name == "RampantEpsilon" || name == 'peacemaker2448') {
-        return "Network Admin";
-    } else {
-        return "User";
-    }*/
-
     const userRoles = await db.collection('users').doc('v4.x.x').get()
     if (userRoles.exists) {
         const data = userRoles.data();
