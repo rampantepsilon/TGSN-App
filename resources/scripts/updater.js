@@ -54,7 +54,7 @@ function updateLog() {
     let versionType = document.querySelector('input[name="versionType"]:checked').value
     let releaseLink
 
-    if (document.getElementById('releaseLink').value == "") {
+    if (document.getElementById('releaseLink').value != "") {
         releaseLink = document.getElementById('releaseLink').value
     } else {
         releaseLink = 'https://github.com/rampantepsilon/TGSN-App/releases'
