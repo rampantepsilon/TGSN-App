@@ -9,37 +9,26 @@ function loadNavBar() {
       <td class='panel' width='100%'>
         <table width='100%'>
           <tr>
-            <td class="navClick" align='center' width="10%">
+            <td class="navClick" align='center' width="14%">
               <a href='../index.html'>Home</a>
             </td>
-            <td class="navClick" align='center' width="10%">
+            <td class="navClick" align='center' width="14%">
               <a href='../showResources/index.html'>Resources</a>
             </td>
-            <td class="navClick" align='center' width="10%">
+            <td class="navClick" align='center' width="14%">
               <a href='../tgsnbot/commands.html'>Commands</a>
             </td>
-            <td class="navClick" align='center' width="10%">
+            <td class="navClick" align='center' width="14%">
               <a href='../tgsnbot/timedmsg.html'>Timed Messages</a>
             </td>
-            <td class="navClick" align='center' width="10%">
+            <td class="navClick" align='center' width="14%">
               <a href="#">Releases (WIP)</a>
             </td>
-            <td class="navClick" align='center' width="10%">
+            <td class="navClick" align='center' width="14%">
               <a href="../sidestream/index.html">Sidestream</a>
             </td>
-            <td class="navClick" align='center' width="10%">
+            <td class="navClick" align='center' width="14%">
               <a href="../schedule/builder.html">Schedule Builder</a>
-            </td>
-            <td class="navClick" align='center' width="10%">
-              <a href="https://dashboard.twitch.tv/u/thegamingsaloonnetwork/stream-manager" target="_blank">Twitch
-                Dashboard</a>
-            </td>
-            <td class="navClick" align='center' width="10%">
-              <a href="https://studio.youtube.com/channel/UCjsRZM3DrnlTrUP8z6XH5jg" target="_blank">YouTube
-                Studio</a>
-            </td>
-            <td class="navClick" align='center' width="10%">
-              <a href="https://tgsnetwork.org" target="_blank">Website</a>
             </td>
           </tr>
         </table>
