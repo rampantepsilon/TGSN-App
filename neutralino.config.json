@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/neutralinojs/neutralinojs/main/schemas/neutralino.config.schema.json",
   "applicationId": "js.neutralino.sample",
-  "version": "4.0.2",
+  "version": "4.0.3",
   "defaultMode": "window",
   "port": 65432,
   "documentRoot": "/resources/",
@@ -18,16 +18,17 @@
     "os.*",
     "debug.log",
     "window.*",
-    "storage.*"
+    "storage.*",
+    "computer.*"
   ],
   "globalVariables": {
-    "buildNumber": "20261203",
+    "buildNumber": "20261207",
     "versionBase": "4.0.0",
     "buildType": "stable"
   },
   "modes": {
     "window": {
-      "title": "TGSN Staff App v4.0.2",
+      "title": "TGSN App v4.0.3",
       "width": 1600,
       "height": 900,
       "minWidth": 1080,
@@ -36,7 +37,8 @@
       "fullScreen": false,
       "alwaysOnTop": false,
       "icon": "/resources/images/tgsn.jpg",
-      "enableInspector": false,
+      "enableInspector": true,
+      "openInspectorOnStartup": false,
       "borderless": false,
       "maximize": false,
       "hidden": false,
@@ -69,7 +71,7 @@
     }
   },
   "cli": {
-    "binaryName": "tgsnstaffapp",
+    "binaryName": "TGSN-App",
     "resourcesPath": "/resources/",
     "extensionsPath": "/extensions/",
     "clientLibrary": "/resources/js/neutralino.js",
