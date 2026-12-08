@@ -229,10 +229,7 @@ function checkForUpdates() {
 
             } else {
                 if (NL_buildType == 'alpha') {
-                    changeList.innerHTML += "v" + data[keys[i]]['versionName'] + ": "
-                    for (j in data[keys[i]]['changes']) {
-                        changeList.innerHTML += (data[keys[i]]['changes'][j]) + " | "
-                    }
+                    changeList.innerHTML += "v" + data[keys[i]]['versionName'] + '<br>';
 
                     if (data[keys[i]]['releaseLink']) {
                         document.getElementById('updateBlock').setAttribute('onclick', "window.open('" + data[keys[i]]['releaseLink'] + "', '_blank')")
@@ -243,10 +240,7 @@ function checkForUpdates() {
                     document.getElementById('updateBlock').style.display = 'table-row'
                 } else if (NL_buildType == 'beta') {
                     if (data[keys[i]]['buildType'] != 'alpha') {
-                        changeList.innerHTML += "v" + data[keys[i]]['versionName'] + ": "
-                        for (j in data[keys[i]]['changes']) {
-                            changeList.innerHTML += (data[keys[i]]['changes'][j]) + " | "
-                        }
+                        changeList.innerHTML += "v" + data[keys[i]]['versionName'] + '<br>';
 
                         if (data[keys[i]]['releaseLink']) {
                             document.getElementById('updateBlock').setAttribute('onclick', "window.open('" + data[keys[i]]['releaseLink'] + "', '_blank')")
@@ -259,10 +253,7 @@ function checkForUpdates() {
                     }
                 } else if (NL_buildType == 'stable') {
                     if (data[keys[i]]['buildType'] == 'stable') {
-                        changeList.innerHTML += "v" + data[keys[i]]['versionName'] + ": "
-                        for (j in data[keys[i]]['changes']) {
-                            changeList.innerHTML += (data[keys[i]]['changes'][j]) + " | "
-                        }
+                        changeList.innerHTML += "v" + data[keys[i]]['versionName'] + '<br>';
 
                         if (data[keys[i]]['releaseLink']) {
                             document.getElementById('updateBlock').setAttribute('onclick', "window.open('" + data[keys[i]]['releaseLink'] + "', '_blank')")
@@ -278,7 +269,7 @@ function checkForUpdates() {
         }
 
         if (changeList.innerHTML.length > 0) {
-            changeList.innerHTML = changeList.innerHTML.slice(0, -3);
+            changeList.innerHTML = changeList.innerHTML.slice(0, -4);
         }
     }))
 }
