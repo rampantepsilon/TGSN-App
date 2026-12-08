@@ -6,7 +6,7 @@ function showStream() {
     const monthIndex = today.getMonth();
     const date = today.getDate();
 
-    console.log(monthIndex, date);
+    //console.log(monthIndex, date);
 
     if (monthIndex == 11) {
         const yeeStream = db.collection('schedule').doc('yee');
@@ -14,7 +14,7 @@ function showStream() {
             const data = doc.data();
 
             if (data[date] != undefined) {
-                showPanel.innerHTML = data[date];
+                showPanel.innerHTML = 'Year-End Extravaganza<br>' + data[date];
             } else {
                 showPanel.innerHTML = "None";
             }
